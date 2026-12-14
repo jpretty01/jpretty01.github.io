@@ -4,7 +4,7 @@ import { dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const pages = ['index.html', 'Home.html', 'About.html', 'Resume.html', 'Blog.html', 'Github.html', 'Contact.html'];
+const pages = ['index.html', 'Home.html', 'About.html', 'Academia.html', 'Resume.html', 'Blog.html', 'Github.html', 'Contact.html'];
 /** @param {string} input */
 const decode = input => input.replaceAll('&amp;', '&').replaceAll('&quot;', '"');
 for (const path of pages) {
@@ -41,4 +41,4 @@ for (const path of pages) {
     }
   }
 }
-console.log('Verified headings, accessibility structure, external link protection, and local assets on seven primary pages.');
+console.log(`Verified headings, accessibility structure, external link protection, and local assets on ${pages.length} primary pages.`);

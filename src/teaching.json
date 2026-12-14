@@ -1,0 +1,67 @@
+{
+  "asOf": "December 2026",
+  "doctoralChairAssignments": 41,
+  "schools": [
+    {
+      "name": "Capitol Technology University",
+      "courses": [
+        {"code": "PRM-500", "title": "Becoming the Successful Product Manager", "sections": 4},
+        {"code": "PRM-510", "title": "Winning Product Management Strategies", "sections": 3},
+        {"code": "PRM-515", "title": "Fundamentals of Product Development and Management", "sections": 1},
+        {"code": "PRM-520", "title": "New Product Process", "sections": 4},
+        {"code": "PRM-530", "title": "Product Management Tools and Metrics", "sections": 3},
+        {"code": "PRM-540", "title": "Leveraging Expert Systems, Big Data, and Business Analytics for Product Management", "sections": 4},
+        {"code": "PRM-600", "title": "Designing and Developing Great Products", "sections": 4},
+        {"code": "PRM-610", "title": "Managing the Life of a Product", "sections": 2},
+        {"code": "PRM-705", "title": "Product Management Capstone", "sections": 3}
+      ]
+    },
+    {
+      "name": "Colorado State University Global",
+      "courses": [
+        {"code": "PJM-405", "title": "Fundamentals of Agile Methodologies", "sections": 1}
+      ]
+    },
+    {
+      "name": "Grand Canyon University",
+      "courses": [
+        {"code": "AIT-515", "title": "Programming Foundations", "sections": 5},
+        {"code": "AIT-525", "title": "Mathematics for AI", "sections": 3},
+        {"code": "AIT-530", "title": "Statistics and Data Analysis", "sections": 1},
+        {"code": "AIT-550", "title": "AI Applications Development and Deployment", "sections": 1},
+        {"code": "CST-545", "title": "Programming for Artificial Intelligence", "sections": 3},
+        {"code": "CST-570", "title": "Machine Learning for Computer Science", "sections": 3},
+        {"code": "CST-580", "title": "Artificial Intelligence", "sections": 5},
+        {"code": "CST-590", "title": "Computer Science Capstone Project", "sections": 1},
+        {"code": "DSC-510", "title": "Advanced Probability and Statistics", "sections": 10},
+        {"code": "DSC-527", "title": "Applied Data Visualizations", "sections": 1}
+      ]
+    },
+    {
+      "name": "South College",
+      "courses": [
+        {"code": "BBA-3971", "title": "Artificial Intelligence Applications in Business", "sections": 1},
+        {"code": "BBA-4921", "title": "Prompt Engineering for Business", "sections": 1}
+      ]
+    },
+    {
+      "name": "Southern New Hampshire University",
+      "courses": [
+        {"code": "QSO-340", "title": "Project Management", "sections": 13},
+        {"code": "QSO-349", "title": "Project Contracting and Procurement", "sections": 8},
+        {"code": "QSO-355", "title": "Resource Estimating and Scheduling", "sections": 2},
+        {"code": "QSO-420", "title": "Integrated Cost and Schedule Control", "sections": 12},
+        {"code": "QSO-435", "title": "Adaptive Project Management", "sections": 4},
+        {"code": "QSO-440", "title": "Topics in Project Management", "sections": 2}
+      ]
+    },
+    {
+      "name": "University of Arizona Global Campus",
+      "courses": [
+        {"code": "BUS-611", "title": "Project Planning and Management", "sections": 5},
+        {"code": "PRM-300", "title": "Introduction to Project Management", "sections": 3},
+        {"code": "PRM-337", "title": "Integrated Cost and Schedule Control", "sections": 4}
+      ]
+    }
+  ]
+}

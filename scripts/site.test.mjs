@@ -50,3 +50,33 @@ test('both palettes meet AA text contrast for primary, secondary, and button tex
     }
   }
 });
+
+test('Academia is reachable from the homepage and uses the current academic and research CVs', async () => {
+  const [home, page, resume] = await Promise.all(['index.html', 'Academia.html', 'Resume.html'].map(read));
+  assert.match(home, /class="project-link" href="Academia.html"/);
+  assert.match(page, /href="Academia.html" aria-current="page">Academia/);
+  assert.doesNotMatch(page, /noindex|\{\{|localhost|file:\/\//);
+  for (const name of ['Academic', 'Research']) {
+    const path = resume.match(new RegExp(`href="(resume/[^"]*${name}%20CV[^"]+)"`))[1];
+    assert.ok(page.includes(`href="${path}"`));
+  }
+});
+
+test('published teaching totals count sections separately from doctoral service', async () => {
+  const html = await read('Academia.html');
+  const schools = [...html.matchAll(/<details>([\s\S]+?)<\/details>/g)];
+  const totals = [...html.matchAll(/<dd>(\d+)<\/dd>/g)].map(match => Number(match[1]));
+  const history = JSON.parse(await read('src/teaching.json'));
+  let courses = 0;
+  let sections = 0;
+  for (const [, school] of schools) {
+    const counts = [...school.matchAll(/<span>(\d+) sections?<\/span><\/li>/g)];
+    const subtotal = counts.reduce((sum, match) => sum + Number(match[1]), 0);
+    assert.ok(counts.length > 0);
+    assert.equal(Number(school.match(/<summary>.*?<span>(\d+)/)[1]), subtotal);
+    courses += counts.length;
+    sections += subtotal;
+  }
+  assert.deepEqual(totals, [sections, courses, history.doctoralChairAssignments, history.schools.length]);
+  assert.equal(schools.length, history.schools.length);
+});

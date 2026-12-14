@@ -184,6 +184,12 @@ main > .section-space:last-child { padding-bottom: 90px; }
   .gaming-feature { gap: 28px; padding: 28px; }
   .background-section, .intro-grid { gap: 40px; }
 }
+@media (min-width: 761px) and (max-width: 970px) {
+  .primary-nav { gap: 12px; font-size: .78rem; }
+  .header-inner { gap: 14px; }
+  .brand-mark { display: none; }
+  .site-brand { font-size: .92rem; }
+}
 @media (max-width: 760px) {
   html { scroll-padding-top: 100px; }
   .container { width: calc(100% - 40px); }
