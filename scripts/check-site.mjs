@@ -3,8 +3,8 @@ import { readFile, access } from 'node:fs/promises';
 import { dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const pages = ['index.html', 'Home.html', 'About.html', 'Academia.html', 'Resume.html', 'Blog.html', 'Github.html', 'Contact.html'];
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', process.argv.includes('--dist') ? 'dist' : '.');
+const pages = ['index.html', 'Home.html', 'About.html', 'Academia.html', 'Resume.html', 'Blog.html', 'Github.html', 'Contact.html', '404.html'];
 /** @param {string} input */
 const decode = input => input.replaceAll('&amp;', '&').replaceAll('&quot;', '"');
 for (const path of pages) {
@@ -32,7 +32,7 @@ for (const path of pages) {
     assert.ok(!/^(javascript:|data:|http:)/i.test(url), `${path}: safe link scheme`);
     const [file, hash] = url.split('#');
     const local = decodeURIComponent(file.split('?')[0]);
-    const target = resolve(root, local || path);
+    const target = resolve(root, local.startsWith('/') ? '.' + local : local || path);
     assert.ok(target === root || target.startsWith(root + sep), `${path}: local link stays inside site`);
     await access(target === root ? resolve(root, 'index.html') : target);
     if (hash) {
@@ -42,3 +42,14 @@ for (const path of pages) {
   }
 }
 console.log(`Verified headings, accessibility structure, external link protection, and local assets on ${pages.length} primary pages.`);
+
+if (process.argv.includes('--dist')) {
+  const { documents, pdfPath } = await import('./publish-files.mjs');
+  for (const [current, aliases] of documents) {
+    const pdf = await readFile(resolve(root, pdfPath(current)));
+    for (const alias of aliases) assert.deepEqual(await readFile(resolve(root, pdfPath(alias))), pdf, alias);
+  }
+  for (const path of ['src', 'scripts', 'index.txt', 'package.json', '.github', '.git']) {
+    await assert.rejects(access(resolve(root, path)), { code: 'ENOENT' });
+  }
+}

@@ -1,30 +1,23 @@
 # Jeremy Pretty portfolio
 
-Static personal portfolio hosted on GitHub Pages. The default appearance is Midnight navy with teal accents and an open editorial layout. Visitors can choose a softer slate light appearance; the preference stays in their browser.
+Static portfolio at https://jpretty01.github.io/. HTML, CSS, images and fonts are served locally. The menu and theme switcher use plain JavaScript. The browser stores the visitor’s appearance preference locally.
 
-## Edit and build
+## Edit and preview
 
-Requires Node.js 22 or newer. No dependency installation is needed.
+Use Node 22 or newer. Page content lives in `src/pages/`, the shared shell in `src/layout.html` and the page registry and metadata in `scripts/build.mjs`. The build has no runtime dependencies.
 
-- Page content lives in `src/pages/*.html`.
-- `src/layout.html` owns the shared header, navigation, metadata, and footer.
-- `site.css` and `site.js` provide shared presentation and progressive enhancement.
-- Run `npm run build` after editing the source. Commit the generated root HTML along with the source changes.
-- Run `npm run check` and `npm test` before publishing.
-- Preview from the repository root with a local static server.
+1. Run `npm ci --ignore-scripts` and `npx playwright install --only-shell chromium` to set up browser tests.
+2. Run `npm run build` after editing source files. Commit the generated HTML, sitemap and robots file along with the edits. The build replaces the ignored `dist/` directory.
+3. Run `npm run check`, `npm test` and `npm run check:dist`.
+4. Preview with `python3 -m http.server 8947 --bind 127.0.0.1 --directory dist` and run `npm run test:browser` in another terminal. To repeat the read-only checks after release use `SITE_URL=https://jpretty01.github.io/ npm run test:browser`.
 
-Both `index.html` and `Home.html` are generated from the same homepage source. Legacy sample blog routes redirect to `Blog.html`. Existing resume PDF filenames remain stable.
+## Public content
 
-The site works without JavaScript: navigation, content, and resume links remain available. JavaScript adds the mobile menu and appearance preference. Fonts and images are hosted locally; there are no analytics or application APIs.
+- Update `src/teaching.json` with the reporting month and past and current sections per school and course code. Exclude upcoming sections and keep doctoral chair assignments separate. The homepage and Academia use the same totals and markup. Keep student records and private exports out of the repository.
+- Keep one current PDF per audience in `resume/`. On refresh, update the current filename in `scripts/publish-files.mjs`, move the previous filename to its aliases, and update page links and tests. The build serves current bytes at old links. Git history retains previous versions.
+- The Caruso demo image is optimized from the public product site at https://caruso-platform.com/screenshots/hero.png. The Constrails example illustrates its documented approval workflow. The portrait and gameplay images are original assets. Manrope is distributed under the SIL Open Font License in `assets/fonts/OFL.txt`.
+- The two home URLs share one source. Legacy blog routes lead to Writing. The sitemap includes only canonical pages.
 
-## Publishing and rollback
+## Publish and roll back
 
-GitHub Pages publishes the checked-in files from `main` at `https://jpretty01.github.io/`. The validation workflow checks generated files, local links, accessible structure, resume availability, and palette contrast. The appearance change can be rolled back by reverting its commit and waiting for a successful Pages deployment.
-
-Original image sources remain in `images/`. The optimized WebP portrait and PC gameplay image are derived from the existing authentic assets. The locally hosted Manrope font is distributed under the SIL Open Font License in `assets/fonts/OFL.txt`.
-
-## Academia
-
-Edit the public course counts and reporting month in `src/teaching.json`. Include past and current sections once per school and course code. Keep upcoming sections out and record doctoral chair assignments separately. The build derives school and page totals and renders accessible course lists without a client-side data request. Keep private exports and student data out of this public repository.
-
-The page uses `src/pages/academia.html`, `src/academic-book.svg`, and `academia.css`. When refreshing CVs, update the links in both the resume and academia sources before rebuilding.
+GitHub Pages uses GitHub Actions. The workflow validates the checked-in pages, tests the generated site and uploads only the allowlisted files in `dist/` from main. A failed validation leaves the prior deployment serving. For rollback, revert the affected content commit on main and let the workflow redeploy. If reverting the initial pipeline migration, retain the deployment workflow and allowlist and restore the relevant page sources instead of exposing the repository root.

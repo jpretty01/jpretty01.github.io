@@ -53,7 +53,7 @@ test('both palettes meet AA text contrast for primary, secondary, and button tex
 
 test('Academia is reachable from the homepage and uses the current academic and research CVs', async () => {
   const [home, page, resume] = await Promise.all(['index.html', 'Academia.html', 'Resume.html'].map(read));
-  assert.match(home, /class="project-link" href="Academia.html"/);
+  assert.match(home, /class="text-link" href="Academia.html"/);
   assert.match(page, /href="Academia.html" aria-current="page">Academia/);
   assert.doesNotMatch(page, /noindex|\{\{|localhost|file:\/\//);
   for (const name of ['Academic', 'Research']) {
@@ -79,4 +79,38 @@ test('published teaching totals count sections separately from doctoral service'
   }
   assert.deepEqual(totals, [sections, courses, history.doctoralChairAssignments, history.schools.length]);
   assert.equal(schools.length, history.schools.length);
+});
+
+test('the homepage and Academia share the counts and award', async () => {
+  const [home, page] = await Promise.all(['index.html', 'Academia.html'].map(read));
+  const counts = page.match(/<dl[^>]+class="[^"]*counts[^"]*"[^>]*>[\s\S]+?<\/dl>/)[0];
+  assert.ok(home.includes(counts));
+  for (const html of [home, page]) assert.match(html, /2025 Distinguished Online Teaching Award/);
+  assert.equal((page.match(/<article class="paper">[\s\S]*?<a class="text-link" href="https:/g) ?? []).length, 3);
+});
+
+test('profile data, canonical sitemap, error recovery and discovery', async () => {
+  const home = await read('index.html');
+  const profile = JSON.parse(home.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
+  assert.equal(profile.mainEntity.name, 'Jeremy Pretty');
+  const sitemap = await read('sitemap.xml');
+  const pages = ['index', 'About', 'Academia', 'Resume', 'Blog', 'Github', 'Contact'];
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  assert.equal(urls.length, pages.length);
+  for (const name of pages) {
+    const canonical = (await read(name + '.html')).match(/rel="canonical" href="([^"]+)"/)[1];
+    assert.ok(urls.includes(canonical));
+  }
+  assert.ok((await read('robots.txt')).includes('Sitemap: ' + profile.url + 'sitemap.xml'));
+  const missing = await read('404.html');
+  assert.match(missing, /content="noindex"/);
+  assert.doesNotMatch(missing, /(?:href|src)="(?!https:|\/|#)/);
+});
+
+test('curated writing and code examples link to individual works', async () => {
+  const articles = await read('Blog.html');
+  assert.equal(new Set([...articles.matchAll(/medium\.com\/([^"]+)"/g)].map(m => m[1])).size, 3);
+  const code = await read('Github.html');
+  assert.match(code, /Constrails#approval-flow/);
+  assert.match(code, /ModelTripwire#run-tracking-and-comparison-workflow/);
 });

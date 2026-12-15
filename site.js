@@ -38,6 +38,7 @@
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.textContent = open ? 'Close' : 'Menu';
     menu.hidden = narrowScreen.matches && !open;
+    if (open) menu.scrollTop = 0;
   }
   setMenu(false);
   menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));

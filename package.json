@@ -6,7 +6,14 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check && node scripts/check-site.mjs",
-    "test": "node --test scripts/site.test.mjs"
+    "test": "node --test scripts/site.test.mjs",
+    "test:browser": "node --test scripts/browser.test.mjs",
+    "check:dist": "node scripts/check-site.mjs --dist"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.64.0"
+  }
 }

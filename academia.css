@@ -6,11 +6,6 @@
 .art { width: 100%; display: block; overflow: visible; }
 .ac-intro .action-row { gap: 14px; }
 .ac-intro .button { gap: 18px; }
-.counts { display: grid; grid-template-columns: 1fr 1fr 1.28fr 1fr; border-block: 1px solid var(--line); padding-block: 32px; margin: 0 auto; }
-.counts div { display: flex; flex-direction: column-reverse; justify-content: end; gap: 9px; padding-left: clamp(26px, 4vw, 66px); border-left: 1px solid var(--line); }
-.counts div:first-child { padding-left: 0; border: 0; }
-.counts dd { margin: 0; font-size: clamp(2.45rem, 4vw, 3.375rem); line-height: 1.08; letter-spacing: -.05em; font-weight: 600; color: var(--accent); }
-.counts dt { font-size: .935rem; color: var(--text); font-weight: 500; }
 .split { display: grid; grid-template-columns: .87fr 1.45fr; gap: 7%; padding-block: 78px; }
 .split .eyebrow, .ac-band .eyebrow { margin-bottom: 12px; }
 .split h2, .ac-band h2 { margin-bottom: 20px; }
@@ -28,7 +23,7 @@ details[open] summary, summary:hover { color: var(--accent); }
 .classes span:first-child { color: var(--accent); font-size: .8rem; padding-top: 1px; }
 .classes span:last-child { color: var(--muted); font-size: .8rem; }
 .smallprint { font-size: .8rem; margin: 18px 0 0; line-height: 1.65; }
-.honor { display: flex; gap: 14px; align-items: flex-start; margin-top: 33px; }
+.honor { display: flex; gap: 14px; align-items: flex-start; margin-top: 24px; }
 .honor svg { flex-shrink: 0; color: var(--accent); margin-top: 3px; }
 .honor b { display: block; color: var(--text); font-weight: 600; line-height: 1.5; margin-bottom: 5px; }
 .honor p { font-size: .825rem; line-height: 1.65; margin: 0; }
@@ -58,11 +53,6 @@ details[open] summary, summary:hover { color: var(--accent); }
   .art { width: min(85%, 360px); justify-self: center; }
   .ac-intro .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 23px; }
   .ac-intro .button { padding-inline: 5px; gap: 9px; font-size: .81rem; }
-  .counts { grid-template-columns: 1fr 1fr; gap: 24px 0; padding-block: 24px; }
-  .counts div { gap: 6px; padding-left: 20px; }
-  .counts div:nth-child(odd) { padding-left: 0; border: 0; }
-  .counts dt { font-size: .825rem; line-height: 1.4; }
-  .counts dd { font-size: 2.1rem; }
   .split, .ac-grid { grid-template-columns: 1fr; gap: 32px; }
   .split { padding-block: 48px; }
   .ac-band { padding-block: 40px; }
@@ -81,5 +71,4 @@ details[open] summary, summary:hover { color: var(--accent); }
 
 @media (max-width: 370px) {
   .ac-intro .button { font-size: .73rem; gap: 4px; }
-  .counts dt { font-size: .73rem; }
 }
