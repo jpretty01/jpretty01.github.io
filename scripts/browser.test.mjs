@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 
 const baseURL = process.env.SITE_URL || 'http://127.0.0.1:8947/';
 let browser;
-before(async () => { browser = await chromium.launch(); });
+before(async () => { browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL }); });
 after(async () => { await browser?.close(); });
 
 async function visit(t, path, width, height, javaScriptEnabled = true) {

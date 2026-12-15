@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -22,14 +22,13 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run check:dist
-      - run: npx playwright install --with-deps --only-shell chromium
       - name: Check mobile navigation, keyboard access and PDF visibility
         run: |
           python3 -m http.server 8947 --bind 127.0.0.1 --directory dist &
           server=$!
           trap 'kill "$server"' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8947/ -o /dev/null
-          npm run test:browser
+          BROWSER_CHANNEL=chrome npm run test:browser
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
