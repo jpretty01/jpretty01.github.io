@@ -61,8 +61,8 @@ const profile = {
   '@context': 'https://schema.org', '@type': 'ProfilePage', url: origin,
   mainEntity: {
     '@type': 'Person', '@id': origin + '#jeremy-pretty', name: 'Jeremy Pretty',
-    url: origin, image: origin + 'images/headshot.png', jobTitle: 'Chief AI Officer',
-    worksFor: { '@type': 'Organization', name: 'PMAT' },
+    url: origin, image: origin + 'images/headshot.png', jobTitle: 'Founder',
+    worksFor: { '@type': 'Organization', name: 'TMFPRETTY' },
     award: '2025 Distinguished Online Teaching Award, Southern New Hampshire University',
     sameAs: ['https://github.com/jpretty01/', 'https://www.linkedin.com/in/jeremy-pretty/',
       'https://jeremypretty10.medium.com/', 'https://scholar.google.com/citations?user=ruREHdsAAAAJ'],
